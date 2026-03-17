@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ConsultModal from './../../modals/consulte.jsx';
 import blog_2 from '../../../assets/blog_2.jpg';
 import { useLanguagePrefix } from '../../../hooks/useLanguagePrefix';
+import { SEOHelmet } from '../../SEOHelmet';
 
 const Blog_2 = () => {
   const { t } = useTranslation();
@@ -92,14 +93,25 @@ const Blog_2 = () => {
       ref={pageRef}
       className={`relative min-h-screen bg-slate-50 transition-opacity text-start duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
     >
+      <SEOHelmet
+        title={t('usefullInfo.blog_2.seo.title')}
+        description={t('usefullInfo.blog_2.seo.description')}
+        keywords={Array.isArray(t('usefullInfo.blog_2.seo.keywords', { returnObjects: true })) ? t('usefullInfo.blog_2.seo.keywords', { returnObjects: true }).join(', ') : t('usefullInfo.blog_2.seo.keywords')}
+        article={true}
+        publishedTime={t('usefullInfo.blog_2.date_published')}
+        schemaType="Article"
+      />
       {/* Hero Section */}
       <section className="relative">
         {/* Hero Image */}
         <div className="h-[30vh] sm:h-[40vh] md:h-[50vh] lg:h-[60vh] w-full relative">
-          <img 
-            src={blog_2} 
+          <img
+            src={blog_2}
             alt={t("usefullInfo.blog_2.title")}
             className="w-full h-full object-cover"
+            width={800}
+            height={500}
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
           

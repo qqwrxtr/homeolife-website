@@ -1,33 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <!-- Main sitemap -->
+
+  <!-- Main sitemap with all pages -->
   <sitemap>
     <loc>https://homeolife.com.ua/sitemap.xml</loc>
-    <lastmod>2025-08-17T12:00:00+02:00</lastmod>
+    <lastmod>2026-03-17T12:00:00+02:00</lastmod>
   </sitemap>
-  
-  <!-- Image sitemap -->
-  <sitemap>
-    <loc>https://homeolife.com.ua/sitemap-images.xml</loc>
-    <lastmod>2025-08-17T12:00:00+02:00</lastmod>
-  </sitemap>
-  
-  <!-- News sitemap -->
-  <sitemap>
-    <loc>https://homeolife.com.ua/sitemap-news.xml</loc>
-    <lastmod>2025-08-17T12:00:00+02:00</lastmod>
-  </sitemap>
-  
-  <!-- Language-specific sitemaps -->
+
+  <!-- Ukrainian pages -->
   <sitemap>
     <loc>https://homeolife.com.ua/sitemap-ua.xml</loc>
-    <lastmod>2025-08-17T12:00:00+02:00</lastmod>
+    <lastmod>2026-03-17T12:00:00+02:00</lastmod>
   </sitemap>
-  
+
+  <!-- Russian pages -->
   <sitemap>
     <loc>https://homeolife.com.ua/sitemap-ru.xml</loc>
-    <lastmod>2025-08-17T12:00:00+02:00</lastmod>
+    <lastmod>2026-03-17T12:00:00+02:00</lastmod>
   </sitemap>
 
 </sitemapindex>

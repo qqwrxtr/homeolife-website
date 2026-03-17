@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
+import { SEOHelmet } from '../SEOHelmet';
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();
@@ -11,6 +12,11 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="bg-white py-16">
+      <SEOHelmet
+        title={t('privacy.title')}
+        description={t('privacy.introduction.text', '').substring(0, 160)}
+        keywords="privacy policy, homeolife, homeopathy"
+      />
       <div className="container mx-auto px-4 sm:px-6 max-w-[90vw]">
         <div className="mx-auto text-start">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">

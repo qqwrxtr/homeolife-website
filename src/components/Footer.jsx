@@ -46,10 +46,13 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-center space-x-3">
               <div className="w-12 h-12 sm:w-14 sm:h-14 border border-slate-200 rounded-md overflow-hidden">
-                <img 
-                  src={logo} 
-                  alt="HomeoLife Logo" 
+                <img
+                  src={logo}
+                  alt="HomeoLife Logo"
                   className="w-full h-full object-cover"
+                  width={56}
+                  height={56}
+                  loading="lazy"
                 />
               </div>
               <h2 className="text-xl font-bold text-slate-700">HomeoLife</h2>
@@ -66,7 +69,7 @@ const Footer = () => {
                 className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                 aria-label="Instagram"
               >
-                <img src={instagramIcon} alt="Instagram" className="w-6 h-6 hover:scale-110 transition-all duration-300" />
+                <img src={instagramIcon} alt="Instagram" className="w-6 h-6 hover:scale-110 transition-all duration-300" width={24} height={24} loading="lazy" />
               </a>
 
               {/* Viber */}
@@ -75,7 +78,7 @@ const Footer = () => {
                 className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                 aria-label="Viber"
               >
-                <img src={viberIcon} alt="Viber" className="w-6 h-6 hover:scale-110 transition-all duration-300" />
+                <img src={viberIcon} alt="Viber" className="w-6 h-6 hover:scale-110 transition-all duration-300" width={24} height={24} loading="lazy" />
               </a>
 
               {/* Email */}
@@ -84,7 +87,7 @@ const Footer = () => {
                 className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                 aria-label="Email"
               >
-                <img src={gmailIcon} alt="Email" className="w-6 h-6 hover:scale-110 transition-all duration-300" />
+                <img src={gmailIcon} alt="Email" className="w-6 h-6 hover:scale-110 transition-all duration-300" width={24} height={24} loading="lazy" />
               </a>
 
               {/* Telegram */}
@@ -95,7 +98,7 @@ const Footer = () => {
                 className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                 aria-label="Telegram"
               >
-                <img src={telegramIcon} alt="Telegram" className="w-6 h-6 hover:scale-110 transition-all duration-300" />
+                <img src={telegramIcon} alt="Telegram" className="w-6 h-6 hover:scale-110 transition-all duration-300" width={24} height={24} loading="lazy" />
               </a>
 
               {/* Phone */}
@@ -104,7 +107,7 @@ const Footer = () => {
                 className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                 aria-label="Phone"
               >
-                <img src={callIcon} alt="Phone" className="w-6 h-6 hover:scale-110 transition-all duration-300" />
+                <img src={callIcon} alt="Phone" className="w-6 h-6 hover:scale-110 transition-all duration-300" width={24} height={24} loading="lazy" />
               </a>
             </div>
           </div>

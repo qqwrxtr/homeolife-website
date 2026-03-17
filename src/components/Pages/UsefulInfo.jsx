@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SEOHelmet } from '../SEOHelmet';
 import { Link } from 'react-router-dom';
 import ConsultModal from './../modals/consulte.jsx';
 import { useLanguagePrefix } from '../../hooks/useLanguagePrefix';
@@ -30,7 +31,7 @@ const placeholders = [
 ];
 
 const UsefulInfo = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { getLocalizedPath } = useLanguagePrefix();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isInView, setIsInView] = useState(false);
@@ -89,10 +90,19 @@ const UsefulInfo = () => {
   };
 
   return (
-    <div 
+    <div
       ref={pageRef}
       className={`relative min-h-screen bg-slate-50 transition-opacity text-start duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
     >
+      <SEOHelmet
+        title={t('seo.usefulInfo.title')}
+        description={t('seo.usefulInfo.description')}
+        keywords={t('seo.usefulInfo.keywords')}
+        breadcrumbs={[
+          { name: t('seo.home.title'), url: `/${i18n.language || 'ua'}/` },
+          { name: t('seo.usefulInfo.title'), url: `/${i18n.language || 'ua'}/usefullInfo` }
+        ]}
+      />
       {/* Hero Section with consistent styling */}
       <section className="relative w-full min-h-[50vh] md:min-h-[50vh] lg:min-h-[60vh] overflow-hidden bg-teal-800 text-white">
         {/* Background Image */}
@@ -150,10 +160,13 @@ const UsefulInfo = () => {
               <Link to={getLocalizedPath('usefullInfo/1')} className="group">
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 items-center bg-gradient-to-r from-teal-50 to-teal-100 rounded-lg sm:rounded-xl lg:rounded-2xl shadow-md sm:shadow-lg lg:shadow-xl overflow-hidden transition-all duration-500 transform hover:-translate-y-1 hover:shadow-2xl">
                   <div className="relative h-56 sm:h-64 md:h-72 lg:h-96 overflow-hidden">
-                    <img 
-                      src={placeholders[0]} 
+                    <img
+                      src={placeholders[0]}
                       alt={t("usefullInfo.blog_1.title")}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      width={400}
+                      height={250}
+                      loading="lazy"
                     />
                     {/* Overlay gradient - improved for small screens */}
                     <div className="absolute inset-0 bg-gradient-to-r from-teal-700/30 to-transparent opacity-70 transition-opacity duration-500"></div>
@@ -193,15 +206,18 @@ const UsefulInfo = () => {
             {/* Blog 2 - Left Column (Medium with text and image) */}
             <div className="md:col-span-6">
               <Link 
-                to="/usefullInfo/2"
+                to={getLocalizedPath('usefullInfo/2')}
                 className="group block bg-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-5">
                   <div className="sm:col-span-2 h-48 sm:h-full overflow-hidden">
-                    <img 
-                      src={placeholders[1]} 
+                    <img
+                      src={placeholders[1]}
                       alt={t("usefullInfo.blog_2.title")}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      width={400}
+                      height={250}
+                      loading="lazy"
                     />
                   </div>
                   <div className="sm:col-span-3 p-4 sm:p-5 md:p-6">
@@ -236,14 +252,17 @@ const UsefulInfo = () => {
             {/* Blog 3 - Right Column (Image with overlay) */}
             <div className="md:col-span-6 mt-4 md:mt-0">
               <Link 
-                to="/usefullInfo/3"
+                to={getLocalizedPath('usefullInfo/3')}
                 className="group block bg-gradient-to-tr from-slate-50 to-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
-                  <img 
-                    src={placeholders[2]} 
+                  <img
+                    src={placeholders[2]}
                     alt={t("usefullInfo.blog_3.title")}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={400}
+                    height={250}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6">
@@ -278,14 +297,17 @@ const UsefulInfo = () => {
             {/* Blog 4 - Left Column (Image with overlay) */}
             <div className="md:col-span-6">
               <Link 
-                to="/usefullInfo/4"
+                to={getLocalizedPath('usefullInfo/4')}
                 className="group block bg-gradient-to-tr from-slate-50 to-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
-                  <img 
-                    src={placeholders[3]} 
+                  <img
+                    src={placeholders[3]}
                     alt={t("usefullInfo.blog_4.title")}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={400}
+                    height={250}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6">
@@ -317,7 +339,7 @@ const UsefulInfo = () => {
             {/* Blog 5 - Right Column (Medium with text and image) */}
             <div className="md:col-span-6 mt-4 md:mt-0">
               <Link 
-                to="/usefullInfo/5"
+                to={getLocalizedPath('usefullInfo/5')}
                 className="group block bg-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                 >
                 <div className="grid grid-cols-1 sm:grid-cols-5">
@@ -347,10 +369,13 @@ const UsefulInfo = () => {
                     </div>
                     </div>
                     <div className="sm:col-span-2 h-48 sm:h-full overflow-hidden order-1 sm:order-2">
-                    <img 
-                        src={placeholders[4]} 
+                    <img
+                        src={placeholders[4]}
                         alt={t("usefullInfo.blog_5.title")}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        width={400}
+                        height={250}
+                        loading="lazy"
                     />
                     </div>
                 </div>
@@ -364,10 +389,13 @@ const UsefulInfo = () => {
                 <Link to={getLocalizedPath('usefullInfo/6')} className="group">
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 items-center bg-gradient-to-r from-teal-50 to-teal-100 rounded-lg sm:rounded-xl lg:rounded-2xl shadow-md sm:shadow-lg lg:shadow-xl overflow-hidden transition-all duration-500 transform hover:-translate-y-1 hover:shadow-2xl">
                     <div className="relative h-56 sm:h-64 md:h-72 lg:h-96 overflow-hidden md:order-2">
-                    <img 
-                        src={placeholders[5]} 
+                    <img
+                        src={placeholders[5]}
                         alt={t("usefullInfo.blog_6.title")}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        width={400}
+                        height={250}
+                        loading="lazy"
                     />
                     {/* Overlay gradient - improved for small screens */}
                     <div className="absolute inset-0 bg-gradient-to-r from-teal-700/30 to-transparent opacity-70 transition-opacity duration-500"></div>
@@ -408,15 +436,18 @@ const UsefulInfo = () => {
             <div className="md:col-span-6 space-y-4 sm:space-y-6 lg:space-y-8">
               {/* Blog 7 - Medium with text and image */}
               <Link 
-                to="/usefullInfo/7" 
+                to={getLocalizedPath('usefullInfo/7')}
                 className="group block bg-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-5">
                   <div className="sm:col-span-2 h-48 sm:h-full overflow-hidden">
-                    <img 
-                      src={placeholders[6]} 
+                    <img
+                      src={placeholders[6]}
                       alt={t("usefullInfo.blog_7.title")}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      width={400}
+                      height={250}
+                      loading="lazy"
                     />
                   </div>
                   <div className="sm:col-span-3 p-4 sm:p-5 md:p-6">
@@ -449,14 +480,17 @@ const UsefulInfo = () => {
               
               {/* Blog 10 - Image with overlay */}
               <Link 
-                to="/usefullInfo/10"
+                to={getLocalizedPath('usefullInfo/10')}
                 className="group block bg-gradient-to-tr from-slate-50 to-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
-                  <img 
-                    src={placeholders[8]} 
+                  <img
+                    src={placeholders[8]}
                     alt={t("usefullInfo.blog_10.title")}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={400}
+                    height={250}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6">
@@ -490,14 +524,17 @@ const UsefulInfo = () => {
                 
               {/* Blog 8 - Image with overlay */}
               <Link 
-                to="/usefullInfo/8"
+                to={getLocalizedPath('usefullInfo/8')}
                 className="group block bg-gradient-to-tr from-slate-50 to-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
-                  <img 
-                    src={placeholders[7]} 
+                  <img
+                    src={placeholders[7]}
                     alt={t("usefullInfo.blog_8.title")}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={400}
+                    height={250}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6">
@@ -527,7 +564,7 @@ const UsefulInfo = () => {
 
               {/* Blog 9 - Medium with text and image (mirrored) */}
                 <Link 
-                to="/usefullInfo/9" 
+                to={getLocalizedPath('usefullInfo/9')} 
                 className="group block bg-white rounded-lg sm:rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                 >
                 <div className="grid grid-cols-1 sm:grid-cols-5">
@@ -557,10 +594,13 @@ const UsefulInfo = () => {
                     </div>
                     </div>
                     <div className="sm:col-span-2 h-48 sm:h-full overflow-hidden order-1 sm:order-2">
-                    <img 
-                        src={placeholders[9]} 
+                    <img
+                        src={placeholders[9]}
                         alt={t("usefullInfo.blog_9.title")}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        width={400}
+                        height={250}
+                        loading="lazy"
                     />
                     </div>
                 </div>

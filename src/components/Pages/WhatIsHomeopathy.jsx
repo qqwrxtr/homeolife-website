@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SEOHelmet } from '../SEOHelmet';
 import ConsultModal from './../modals/consulte.jsx';
 import hanemannPortrait from './../../assets/hanemannPortrait.png';
 import heroImage from './../../assets/homeopathy.webp';
@@ -128,6 +129,15 @@ const WhatIsHomeopathy = () => {
 
   return (
     <div className={`min-h-screen w-full transition-opacity duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}>
+      <SEOHelmet
+        title={t('seo.whatIsHomeopathy.title')}
+        description={t('seo.whatIsHomeopathy.description')}
+        keywords={t('seo.whatIsHomeopathy.keywords')}
+        breadcrumbs={[
+          { name: t('seo.home.title'), url: `/${i18n.language || 'ua'}/` },
+          { name: t('seo.whatIsHomeopathy.title'), url: `/${i18n.language || 'ua'}/what-is-homeopathy` }
+        ]}
+      />
       {/* Hero Section with Fixed Background */}
       <section className="relative w-full min-h-[50vh] md:min-h-[50vh] lg:min-h-[60vh] overflow-hidden bg-teal-800 text-white">
         {/* Fixed Background */}
@@ -190,10 +200,13 @@ const WhatIsHomeopathy = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Image column */}
               <div className="relative h-[250px] sm:h-[300px] md:h-auto order-1 md:order-none">
-                <img 
-                  src={hanemannPortrait} 
-                  alt="Samuel Hahnemann" 
+                <img
+                  src={hanemannPortrait}
+                  alt="Samuel Hahnemann"
                   className="absolute inset-0 w-full h-full object-cover"
+                  width={600}
+                  height={400}
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-6 md:p-8">
                   <h3 className="text-white text-xl sm:text-2xl font-bold mb-1 sm:mb-2">Самуэль Ганеман</h3>
@@ -626,10 +639,13 @@ const WhatIsHomeopathy = () => {
               
               {/* Image column */}
               <div className="relative order-1 md:order-2 h-[250px] sm:h-[300px] md:h-auto overflow-hidden">
-                <img 
-                  src={remediesImage} 
-                  alt={t('homeopathic-remedies.imageAlt')} 
+                <img
+                  src={remediesImage}
+                  alt={t('homeopathic-remedies.imageAlt')}
                   className="absolute inset-0 w-full h-full object-cover"
+                  width={600}
+                  height={400}
+                  loading="lazy"
                 />
                 
                 <div className="absolute inset-0 bg-gradient-to-b from-teal-900/40 to-black/60 flex flex-col justify-center items-center text-center p-4 sm:p-6 md:p-8">

@@ -27,6 +27,7 @@ import Blog_7 from './components/Pages/Blogs/Blog_7';
 import Blog_8 from './components/Pages/Blogs/Blog_8';
 import Blog_9 from './components/Pages/Blogs/Blog_9';
 import Blog_10 from './components/Pages/Blogs/Blog_10';
+import NotFound from './components/Pages/NotFound';
 
 // Enhanced Component to handle language setting and SEO
 const LanguageWrapper = ({ children }) => {
@@ -76,6 +77,7 @@ function App() {
           {/* Language-based routes with enhanced SEO handling */}
           <Route path="/:lang/*" element={
             <LanguageWrapper>
+              <div className="flex flex-col min-h-screen">
               <Header />
               <Routes>
                 <Route path="" element={<Home />} />
@@ -98,13 +100,15 @@ function App() {
                 <Route path="terms-conditions" element={<TermsConditions />} />
                 <Route path="ru" element={<Navigate to="/ru" replace />} />
                 <Route path="ua" element={<Navigate to="/ua" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
               <Footer />
+              </div>
             </LanguageWrapper>
           } />
           
-          {/* Fallback for invalid routes - redirect to Ukrainian */}
-          <Route path="*" element={<Navigate to="/ua" replace />} />
+          {/* 404 for invalid routes */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </Router>

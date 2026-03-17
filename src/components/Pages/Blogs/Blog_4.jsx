@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import ConsultModal from './../../modals/consulte.jsx';
 import blog_4 from '../../../assets/blog_4.jpg';
+import { SEOHelmet } from '../../SEOHelmet';
+import { useLanguagePrefix } from '../../../hooks/useLanguagePrefix';
 
 const Blog_4 = () => {
   const { t } = useTranslation();
+  const { getLocalizedPath } = useLanguagePrefix();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [activeSection, setActiveSection] = useState(1);
@@ -90,14 +93,25 @@ const Blog_4 = () => {
       ref={pageRef}
       className={`relative min-h-screen bg-slate-50 transition-opacity text-start duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
     >
+      <SEOHelmet
+        title={t('usefullInfo.blog_4.seo.title')}
+        description={t('usefullInfo.blog_4.seo.description')}
+        keywords={Array.isArray(t('usefullInfo.blog_4.seo.keywords', { returnObjects: true })) ? t('usefullInfo.blog_4.seo.keywords', { returnObjects: true }).join(', ') : t('usefullInfo.blog_4.seo.keywords')}
+        article={true}
+        publishedTime={t('usefullInfo.blog_4.date_published')}
+        schemaType="Article"
+      />
       {/* Hero Section */}
       <section className="relative">
         {/* Hero Image */}
         <div className="h-[30vh] sm:h-[40vh] md:h-[50vh] lg:h-[60vh] w-full relative">
-          <img 
-            src={blog_4} 
+          <img
+            src={blog_4}
             alt={t("usefullInfo.blog_4.title")}
             className="w-full h-full object-cover"
+            width={800}
+            height={500}
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
           
@@ -456,7 +470,7 @@ const Blog_4 = () => {
           
           {/* Back to Blog Link */}
           <div className="mt-6 sm:mt-8 md:mt-10 text-center">
-            <Link to="/usefullInfo" className="inline-flex items-center text-teal-600 hover:text-teal-700 font-medium text-sm sm:text-base">
+            <Link to={getLocalizedPath('usefullInfo')} className="inline-flex items-center text-teal-600 hover:text-teal-700 font-medium text-sm sm:text-base">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clipRule="evenodd" />
               </svg>

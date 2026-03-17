@@ -1,45 +1,28 @@
-# Advanced Robots.txt for Ultimate SEO - HomeoLife Ukraine
-# https://www.robotstxt.org/robotstxt.html
+# Robots.txt - HomeoLife Ukraine
+# https://homeolife.com.ua
 
-# Primary User-agent directives
 User-agent: *
 Allow: /
-
-# Specific language versions for enhanced multilingual crawling
 Allow: /ua/
 Allow: /ru/
 Allow: /static/
-Allow: /assets/
-Allow: /_next/static/
 Allow: /images/
 Allow: /sitemap.xml
-Allow: /favicon.ico
-Allow: /.well-known/
 
-# Enhanced security and optimization
 Disallow: /admin/
 Disallow: /private/
 Disallow: /api/
-Disallow: /_*
-Disallow: /tmp/
-Disallow: /cache/
 Disallow: /node_modules/
-Disallow: /build/static/js/
-Disallow: /build/static/css/
 Disallow: /*?*utm_*
 Disallow: /*?*session*
-Disallow: /*?*sid*
 Disallow: /*?*debug*
-Disallow: /search?*
 
-# Major Search Engines with Enhanced Directives
+# Googlebot - no crawl-delay (Google ignores it)
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 1
 
 User-agent: Googlebot-Image
 Allow: /static/
-Allow: /assets/
 Allow: /images/
 
 User-agent: Googlebot-News
@@ -50,21 +33,14 @@ User-agent: Bingbot
 Allow: /
 Crawl-delay: 2
 
-User-agent: Slurp
-Allow: /
-Crawl-delay: 3
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-Crawl-delay: 5
-
 User-agent: YandexBot
 Allow: /
 Crawl-delay: 2
 
+User-agent: DuckDuckBot
+Allow: /
+
+# Social media bots
 User-agent: facebookexternalhit
 Allow: /
 
@@ -80,17 +56,7 @@ Allow: /
 User-agent: TelegramBot
 Allow: /
 
-# Social Media and Messaging App Crawlers
-User-agent: vkShare
-Allow: /
-
-User-agent: SkypeUriPreview
-Allow: /
-
-User-agent: InstagramBot
-Allow: /
-
-# Aggressive or unwanted bots
+# Block aggressive bots
 User-agent: AhrefsBot
 Disallow: /
 
@@ -100,27 +66,9 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-User-agent: SemrushBot
-Crawl-delay: 86400
-
-User-agent: MajesticSEO
-Crawl-delay: 86400
-
-# Enhanced sitemap declarations with all advanced SEO files
+# Sitemaps
 Sitemap: https://homeolife.com.ua/sitemap-index.xml
 Sitemap: https://homeolife.com.ua/sitemap.xml
-Sitemap: https://homeolife.com.ua/sitemap-images.xml
-Sitemap: https://homeolife.com.ua/sitemap-news.xml
-Sitemap: https://homeolife.com.ua/sitemap-ua.xml
-Sitemap: https://homeolife.com.ua/sitemap-ru.xml
 
-# Clean URLs directive
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term
-Clean-param: gclid&fbclid&_ga&_gl
-
-# Additional directives for better crawling
-Request-rate: 1/10s
-Visit-time: 0200-0800
-
-# Host directive for canonical domain
+# Host
 Host: homeolife.com.ua

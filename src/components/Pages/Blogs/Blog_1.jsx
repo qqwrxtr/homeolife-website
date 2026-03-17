@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ConsultModal from './../../modals/consulte.jsx';
 import blog_1 from '../../../assets/blog_1.jpeg';
 import { useLanguagePrefix } from '../../../hooks/useLanguagePrefix';
+import { SEOHelmet } from '../../SEOHelmet';
 
 const Blog_1 = () => {
   const { t } = useTranslation();
@@ -93,6 +94,14 @@ const Blog_1 = () => {
       ref={pageRef}
       className={`relative min-h-screen bg-slate-50 transition-opacity text-start duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
     >
+      <SEOHelmet
+        title={t('usefullInfo.blog_1.seo.title')}
+        description={t('usefullInfo.blog_1.seo.description')}
+        keywords={Array.isArray(t('usefullInfo.blog_1.seo.keywords', { returnObjects: true })) ? t('usefullInfo.blog_1.seo.keywords', { returnObjects: true }).join(', ') : t('usefullInfo.blog_1.seo.keywords')}
+        article={true}
+        publishedTime={t('usefullInfo.blog_1.date_published')}
+        schemaType="Article"
+      />
       {/* Hero Section */}
       <section className="relative">
         {/* Hero Image with Overlay */}

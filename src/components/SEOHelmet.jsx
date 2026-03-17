@@ -505,10 +505,8 @@ export const SEOHelmet = ({
       <meta httpEquiv="Cache-Control" content="public, max-age=31536000" />
       <meta httpEquiv="Pragma" content="cache" />
       
-      {/* Security Headers */}
+      {/* Security Headers (X-Frame-Options must be set via HTTP header, not meta) */}
       <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-      <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" />
-      <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
       <meta name="referrer" content="strict-origin-when-cross-origin" />
       
       {/* Enhanced Canonical and Alternate URLs */}
@@ -665,9 +663,8 @@ export const SEOHelmet = ({
       <link rel="dns-prefetch" href="//platform.twitter.com" />
       <link rel="dns-prefetch" href="//www.instagram.com" />
       
-      {/* Preload Critical Resources */}
-      <link rel="preload" href="/logo.jpg" as="image" type="image/jpeg" />
-      <link rel="preload" href={imageUrl} as="image" />
+      {/* Prefetch logo for performance */}
+      <link rel="prefetch" href="/logo.jpg" as="image" type="image/jpeg" />
       
       {/* Alternative Formats for Better Performance */}
       <link rel="prefetch" href={alternateUrls[currentLang === 'ua' ? 'ru' : 'ua']} />

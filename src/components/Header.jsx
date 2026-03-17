@@ -105,10 +105,12 @@ const Header = () => {
           {/* Logo */}
           <Link to={getLocalizedPath('')} className="flex items-center space-x-2 sm:space-x-3 group">
             <div className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 border border-slate-200 rounded-md overflow-hidden transition-all duration-300 ease-in-out group-hover:shadow-md ${isScrolled ? 'scale-95' : ''}`}>
-              <img 
-                src={logo} 
-                alt="HomeoLife Logo" 
+              <img
+                src={logo}
+                alt="HomeoLife Logo"
                 className="w-full h-full object-cover"
+                width={64}
+                height={64}
               />
             </div>
             <h1 className={`text-lg sm:text-xl md:text-2xl font-bold text-slate-700 transition-colors duration-300 group-hover:text-slate-900 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-teal-500 after:transition-all after:duration-300 group-hover:after:w-full ${isScrolled ? 'scale-95' : ''}`}>

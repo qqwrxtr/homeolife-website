@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SEOHelmet } from '../SEOHelmet';
 import ConsultModal from './../modals/consulte.jsx';
 import doctorImage from '../../assets/doc1.jpg';
 import heroImage from './../../assets/123321.jpg'; // Using the same hero image as Consultations
 
 const MyApproach = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -53,10 +54,19 @@ const MyApproach = () => {
   };
 
   return (
-    <div 
+    <div
       ref={pageRef}
       className={`relative bg-white w-full min-h-screen transition-opacity duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
     >
+      <SEOHelmet
+        title={t('seo.approach.title')}
+        description={t('seo.approach.description')}
+        keywords={t('seo.approach.keywords')}
+        breadcrumbs={[
+          { name: t('seo.home.title'), url: `/${i18n.language || 'ua'}/` },
+          { name: t('seo.approach.title'), url: `/${i18n.language || 'ua'}/my-approach` }
+        ]}
+      />
       {/* Hero Section with consistent styling */}
       <section className="relative w-full min-h-[50vh] md:min-h-[50vh] lg:min-h-[60vh] overflow-hidden bg-teal-800 text-white">
         {/* Background Image */}
@@ -112,6 +122,8 @@ const MyApproach = () => {
                     src={doctorImage}
                     alt="Dr. Anna Korkach"
                     className="w-full h-full object-cover"
+                    width={400}
+                    height={400}
                     loading="eager"
                   />
                 </div>

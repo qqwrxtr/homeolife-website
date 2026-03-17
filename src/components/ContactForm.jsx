@@ -231,7 +231,7 @@ const ContactForm = () => {
                     href="https://www.instagram.com/dr_anna_korkach/"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={instagramIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={instagramIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Viber */}
@@ -239,7 +239,7 @@ const ContactForm = () => {
                     href="viber://chat?number=+380996668866"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={viberIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={viberIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Telegram */}
@@ -247,7 +247,7 @@ const ContactForm = () => {
                     href="https://t.me/annetta00000"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={telegramIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={telegramIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
                 </div>
                 </div>

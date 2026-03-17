@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
+import { SEOHelmet } from '../SEOHelmet';
 
 const TermsConditions = () => {
   const { t } = useTranslation();
@@ -11,6 +12,11 @@ const TermsConditions = () => {
 
   return (
     <div className="bg-white py-16">
+      <SEOHelmet
+        title={t('terms.title')}
+        description={t('terms.introduction.text', '').substring(0, 160)}
+        keywords="terms conditions, homeolife, homeopathy"
+      />
       <div className="container mx-auto px-4 sm:px-6 max-w-[90vw]">
         <div className="mx-auto text-start">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">

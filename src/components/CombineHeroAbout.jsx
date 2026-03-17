@@ -199,10 +199,13 @@ const CombinedHeroAbout = () => {
               >
                 {/* Main Image with Border */}
                 <div className="relative z-10 rounded-lg overflow-hidden shadow-lg transform transition-transform duration-500 hover:scale-[1.01]">
-                  <img 
+                  <img
                     src={Doctor}
                     alt={`${t('about.certifiedHomeopath')}`}
                     className="w-full h-auto object-cover"
+                    width={600}
+                    height={750}
+                    loading="lazy"
                   />
                 </div>
                 {/* Experience Badge */}
@@ -356,7 +359,7 @@ const CombinedHeroAbout = () => {
                     href="https://www.instagram.com/dr_anna_korkach/"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={instagramIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={instagramIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Viber */}
@@ -364,7 +367,7 @@ const CombinedHeroAbout = () => {
                     href="viber://chat?number=+380996668866"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={viberIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={viberIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Email */}
@@ -372,7 +375,7 @@ const CombinedHeroAbout = () => {
                     href="mailto:homeolifeua@gmail.com"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={gmailIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={gmailIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Telegram */}
@@ -380,7 +383,7 @@ const CombinedHeroAbout = () => {
                     href="https://t.me/annetta00000"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={telegramIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={telegramIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
 
                   {/* Phone/Mobile */}
@@ -388,7 +391,7 @@ const CombinedHeroAbout = () => {
                     href="tel:+380996668866"
                     className="text-slate-600 hover:text-teal-600 transition-colors duration-300"
                   >
-                    <img src={callIcon} alt="" className='w-8 h-8 hover:scale-105 transition transition-all duration-300'/>
+                    <img src={callIcon} alt="" className='w-8 h-8 hover:scale-105 transition-all duration-300' width={32} height={32} loading="lazy" />
                   </a>
                   </div>
                 </div>

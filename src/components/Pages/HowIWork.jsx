@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SEOHelmet } from '../SEOHelmet';
 import ConsultModal from './../modals/consulte.jsx';
 import HeroImage from './../../assets/wjhatgudsa.jpg';
 
 const HowIWork = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [activeCondition, setActiveCondition] = useState(null);
     const [activeSection, setActiveSection] = useState(null);
@@ -228,7 +229,15 @@ const HowIWork = () => {
             ref={containerRef}
             className={`min-h-screen w-full bg-white transition-opacity duration-1000 ${isInView ? 'opacity-100' : 'opacity-0'}`}
         >
-            {/* Rest of your component remains the same */}
+            <SEOHelmet
+                title={t('seo.howIWork.title')}
+                description={t('seo.howIWork.description')}
+                keywords={t('seo.howIWork.keywords')}
+                breadcrumbs={[
+                    { name: t('seo.home.title'), url: `/${i18n.language || 'ua'}/` },
+                    { name: t('seo.howIWork.title'), url: `/${i18n.language || 'ua'}/howIwork` }
+                ]}
+            />
             {/* Hero Section */}
             <section className="relative w-full min-h-[50vh] md:min-h-[50vh] lg:min-h-[60vh] overflow-hidden bg-teal-800 text-white">
                 {/* Background Image */}
